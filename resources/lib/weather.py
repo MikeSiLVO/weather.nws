@@ -92,8 +92,7 @@ def fetch_weather(param):
         log(f'Location {loc_index} not configured')
         return
 
-    log(f'Fetching weather for location {loc_index}: {name} '
-        f'({lat},{lon}) WFO:{wfo} grid:{grid_x},{grid_y}')
+    log(f'Fetching weather for location {loc_index}: {name} WFO:{wfo} grid:{grid_x},{grid_y}')
 
     set_property('WeatherProvider', ADDON_NAME)
     set_property('Current.Location', name)

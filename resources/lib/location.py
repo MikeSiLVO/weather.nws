@@ -23,7 +23,7 @@ def configure(param):
     if not query:
         return
 
-    log(f'Searching for: {query}')
+    log(f'Searching for location {loc_index}')
 
     try:
         results = geocode.search(query)
@@ -35,11 +35,11 @@ def configure(param):
         return
 
     if not results:
-        log(f'No results for query: {query}')
+        log('Search found no results')
         xbmcgui.Dialog().notification(ADDON_NAME, lang(30112), xbmcgui.NOTIFICATION_WARNING)
         return
 
-    log(f'Found {len(results)} results for: {query}')
+    log(f'Found {len(results)} results')
 
     labels: list = [
         f'{r["name"]} (ZIP {r["zip"]})  [{r["lat"]}, {r["lon"]}]'
@@ -86,7 +86,7 @@ def configure(param):
     # cached for the slot's previous location
     _save_setting(f'{prefix}utcoffset', '')
 
-    log(f'Location {loc_index} set: {display_name} ({lat},{lon}) WFO:{point["wfo"]}')
+    log(f'Location {loc_index} set: {display_name} WFO:{point["wfo"]}')
     # Kodi refetches only after OK, and its location list comes from a fetch
     xbmc.executebuiltin('Weather.Refresh')
 
